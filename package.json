@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev:vercel": "vercel dev",
     "build": "pnpm check:type && vite build",
     "preview": "vite preview",
     "check": "run-p check:type check:lint check:fmt",
@@ -38,6 +38,7 @@
     "oxlint": "^1.78.0",
     "typescript": "~6.0.3",
     "unplugin-icons": "^23.0.1",
+    "vercel": "^58.9.5",
     "vite": "^8.2.1"
   },
   "engines": {

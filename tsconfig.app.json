@@ -28,6 +28,5 @@
       "@/*": ["./src/*"]
     }
   },
-  "include": ["src"],
-  "exclude": ["src/api"]
+  "include": ["src"]
 }
