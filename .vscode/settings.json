@@ -1,15 +1,17 @@
 {
-  "deno.enable": true,
-  "deno.lint": true,
-  "deno.cacheOnSave": true,
-  "editor.formatOnSave": true,
-  "editor.defaultFormatter": "denoland.vscode-deno",
-  "[html]": {
-    "editor.defaultFormatter": "denoland.vscode-deno"
+  "editor.defaultFormatter": "oxc.oxc-vscode",
+  "editor.codeActionsOnSave": {
+    "source.fixAll.oxc": "always"
   },
-  "cSpell.words": [
-    "hono",
-    "importmap",
-    "qrcode"
-  ]
+  "editor.formatOnSave": true,
+  "[javascript]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode",
+    "editor.formatOnSave": true
+  },
+  "[typescript]": {
+    "editor.defaultFormatter": "oxc.oxc-vscode",
+    "editor.formatOnSave": true
+  },
+  "css.lint.unknownAtRules": "ignore",
+  "cSpell.words": ["esbuild", "iconify", "oxfmt", "oxlint", "qrcode"]
 }

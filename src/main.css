@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+body {
+  font-family: Consolas, ui-monospace, SFMono-Regular, Menlo, monospace;
+}
