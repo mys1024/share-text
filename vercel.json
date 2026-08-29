@@ -2,7 +2,8 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "services": {
     "api": {
-      "root": "packages/api"
+      "root": "packages/api",
+      "entrypoint": "packages/api/src/index.ts"
     },
     "web": {
       "root": "packages/web"
