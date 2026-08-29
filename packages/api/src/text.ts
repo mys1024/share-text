@@ -1,4 +1,5 @@
 import { Redis } from "@upstash/redis";
+import type { Context } from "hono";
 
 const MAX_KEY_LENGTH = 128;
 const MAX_DATA_LENGTH = 10_000;
@@ -23,61 +24,55 @@ function validateKey(key: string): string | null {
   return null;
 }
 
-export async function GET(request: Request): Promise<Response> {
-  const key = new URL(request.url).searchParams.get("key") ?? "";
+export async function getText(context: Context): Promise<Response> {
+  const key = context.req.query("key") ?? "";
 
   const err = validateKey(key);
   if (err) {
-    return Response.json({ ok: false, err }, { status: 400 });
+    return context.json({ ok: false, err }, 400);
   }
   if (!redis) {
-    return Response.json({ ok: false, err: "Upstash Redis is not configured." }, { status: 500 });
+    return context.json({ ok: false, err: "Upstash Redis is not configured." }, 500);
   }
 
   try {
     const data = (await redis.get<string>(`${KEY_PREFIX}${key}`)) ?? "";
-    return Response.json({ ok: true, data });
+    return context.json({ ok: true, data });
   } catch {
-    return Response.json(
-      { ok: false, err: "Failed to connect to Upstash Redis." },
-      { status: 500 },
-    );
+    return context.json({ ok: false, err: "Failed to connect to Upstash Redis." }, 500);
   }
 }
 
-export async function POST(request: Request): Promise<Response> {
-  const key = new URL(request.url).searchParams.get("key") ?? "";
+export async function setText(context: Context): Promise<Response> {
+  const key = context.req.query("key") ?? "";
 
   const err = validateKey(key);
   if (err) {
-    return Response.json({ ok: false, err }, { status: 400 });
+    return context.json({ ok: false, err }, 400);
   }
 
   let body: unknown;
   try {
-    body = await request.json();
+    body = await context.req.json();
   } catch {
-    return Response.json({ ok: false, err: "'data' is not a string." }, { status: 400 });
+    return context.json({ ok: false, err: "'data' is not a string." }, 400);
   }
 
   const data = (body as { data?: unknown }).data;
   if (typeof data !== "string") {
-    return Response.json({ ok: false, err: "'data' is not a string." }, { status: 400 });
+    return context.json({ ok: false, err: "'data' is not a string." }, 400);
   }
   if (data.length > MAX_DATA_LENGTH) {
-    return Response.json({ ok: false, err: "'data' is too long." }, { status: 400 });
+    return context.json({ ok: false, err: "'data' is too long." }, 400);
   }
   if (!redis) {
-    return Response.json({ ok: false, err: "Upstash Redis is not configured." }, { status: 500 });
+    return context.json({ ok: false, err: "Upstash Redis is not configured." }, 500);
   }
 
   try {
     await redis.set(`${KEY_PREFIX}${key}`, data, { ex: TTL_SECONDS });
-    return Response.json({ ok: true });
+    return context.json({ ok: true });
   } catch {
-    return Response.json(
-      { ok: false, err: "Failed to connect to Upstash Redis." },
-      { status: 500 },
-    );
+    return context.json({ ok: false, err: "Failed to connect to Upstash Redis." }, 500);
   }
 }

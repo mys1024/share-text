@@ -72,18 +72,17 @@ function useInitialValue(
 
 /** Generates the QR code for the current URL. */
 function useQrCode(key: string, url: string): string {
-  const [dataUrl, setDataUrl] = useState("");
+  const [qrCode, setQrCode] = useState<{ url: string; dataUrl: string } | null>(null);
 
   useEffect(() => {
     if (!key) {
-      setDataUrl("");
       return;
     }
 
     let cancelled = false;
     void QRCode.toDataURL(url).then((result) => {
       if (!cancelled) {
-        setDataUrl(result);
+        setQrCode({ url, dataUrl: result });
       }
     });
     return () => {
@@ -91,7 +90,7 @@ function useQrCode(key: string, url: string): string {
     };
   }, [key, url]);
 
-  return dataUrl;
+  return qrCode?.url === url ? qrCode.dataUrl : "";
 }
 
 interface TextActions {

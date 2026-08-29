@@ -1,0 +1,24 @@
+{
+  "name": "@share-text/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "check:type": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@upstash/redis": "^1.38.2",
+    "hono": "^4.13.5"
+  },
+  "devDependencies": {
+    "@types/node": "^26.2.0",
+    "typescript": "~6.0.3"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "packageManager": "pnpm@11.24.0"
+}

@@ -1,9 +1,27 @@
 {
-  "devCommand": "vite --port $PORT --strictPort",
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "api": {
+      "root": "packages/api",
+      "framework": "hono"
+    },
+    "web": {
+      "root": "packages/web",
+      "framework": "vite"
+    }
+  },
   "rewrites": [
     {
-      "source": "/((?!api/|@|.*\\..*).*)",
-      "destination": "/index.html"
+      "source": "/api/(.*)",
+      "destination": {
+        "service": "api"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "web"
+      }
     }
   ]
 }
