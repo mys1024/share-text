@@ -6,22 +6,18 @@
       "entrypoint": "src/index.ts"
     },
     "web": {
-      "root": "packages/web"
+      "root": "packages/web",
+      "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
     }
   },
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": {
-        "service": "api"
-      }
+      "destination": { "service": "api" }
     },
     {
       "source": "/(.*)",
-      "destination": {
-        "service": "web",
-        "path": "/index.html"
-      }
+      "destination": { "service": "web" }
     }
   ]
 }
