@@ -35,14 +35,7 @@ function useInitialValue(
   setValue: (value: string) => void,
   setGetting: (value: boolean) => void,
 ): void {
-  const booted = useRef(false);
-
   useEffect(() => {
-    if (booted.current) {
-      return;
-    }
-    booted.current = true;
-
     const initialKey = location.pathname.replace("/", "");
     if (!initialKey) {
       setKey(generateRandomKey());
@@ -250,7 +243,7 @@ function AppContent() {
           onValueChange={setKey}
           onGenerate={() => setKey(generateRandomKey())}
         />
-        {key && <img src={dataUrl} alt={`QR code for ${url}`} className="h-30 w-30" />}
+        {dataUrl && <img src={dataUrl} alt={`QR code for ${url}`} className="h-30 w-30" />}
         <BaseUiTextarea
           value={value}
           onValueChange={setValue}

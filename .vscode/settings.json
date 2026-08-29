@@ -13,5 +13,5 @@
     "editor.formatOnSave": true
   },
   "css.lint.unknownAtRules": "ignore",
-  "cSpell.words": ["esbuild", "iconify", "oxfmt", "oxlint", "qrcode"]
+  "cSpell.words": ["bumpp", "esbuild", "iconify", "oxfmt", "oxlint", "qrcode"]
 }
