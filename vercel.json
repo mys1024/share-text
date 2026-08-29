@@ -7,22 +7,23 @@
     },
     "web": {
       "root": "packages/web",
-      "framework": "vite"
+      "framework": "vite",
+      "rewrites": [
+        {
+          "source": "/((?!@|src/|node_modules/|favicon\\.svg$).*)",
+          "destination": "/index.html"
+        }
+      ]
     }
   },
   "rewrites": [
     {
       "source": "/api/(.*)",
-      "destination": {
-        "service": "api"
-      }
+      "destination": { "service": "api" }
     },
     {
       "source": "/(.*)",
-      "destination": {
-        "service": "web",
-        "path": "/"
-      }
+      "destination": { "service": "web" }
     }
   ]
 }
