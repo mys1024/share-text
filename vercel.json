@@ -3,7 +3,7 @@
   "services": {
     "api": {
       "root": "packages/api",
-      "entrypoint": "packages/api/src/index.ts"
+      "entrypoint": "src/index.ts"
     },
     "web": {
       "root": "packages/web"
