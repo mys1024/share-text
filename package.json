@@ -21,7 +21,7 @@
     "vercel": "^59.9.1"
   },
   "engines": {
-    "node": ">=24"
+    "node": "24.x"
   },
   "packageManager": "pnpm@11.24.0"
 }
