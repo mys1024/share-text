@@ -3,11 +3,17 @@
   "services": {
     "api": {
       "root": "packages/api",
-      "entrypoint": "src/index.ts"
+      "framework": "hono"
     },
     "web": {
       "root": "packages/web",
-      "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+      "framework": "vite",
+      "rewrites": [
+        {
+          "source": "/((?!@|src/|node_modules/|favicon\\.svg$).*)",
+          "destination": "/index.html"
+        }
+      ]
     }
   },
   "rewrites": [
