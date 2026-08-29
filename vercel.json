@@ -2,12 +2,10 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "services": {
     "api": {
-      "root": "packages/api",
-      "framework": "hono"
+      "root": "packages/api"
     },
     "web": {
-      "root": "packages/web",
-      "framework": "vite"
+      "root": "packages/web"
     }
   },
   "rewrites": [
@@ -21,7 +19,7 @@
       "source": "/(.*)",
       "destination": {
         "service": "web",
-        "path": "/"
+        "path": "/index.html"
       }
     }
   ]
