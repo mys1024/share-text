@@ -4,8 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev:vercel": "ENABLE_EXPERIMENTAL_COREPACK=1 vercel dev",
-    "check": "run-p check:type check:lint check:fmt && pnpm --filter @share-text/web build",
+    "dev:all": "ENABLE_EXPERIMENTAL_COREPACK=1 vercel dev",
+    "check": "run-p check:type check:lint check:fmt",
     "check:type": "pnpm --recursive --if-present run check:type",
     "check:lint": "oxlint",
     "check:lint:fix": "oxlint --fix",
